@@ -1,0 +1,22 @@
+name = "anilist-dislikes-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "anilist-dislikes"
+database_id = "0c00e8db-7946-4850-817a-5d809331f4ec"
+migrations_dir = "migrations"
+
+# Cloudflare Workers Rate Limiting binding for POST /api/toggle
+# Allows up to 15 toggles per 60 seconds per authenticated user ID
+[[ratelimits]]
+name = "TOGGLE_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 15, period = 60 }
+
+[vars]
+# Set your AniList OAuth2 Client ID (public) or configure via `wrangler secret put`
+# ANILIST_CLIENT_ID = "your_anilist_client_id"
+# Optional fixed callback URL (recommended in production):
+# ANILIST_REDIRECT_URI = "https://your-worker.your-subdomain.workers.dev/auth/callback"

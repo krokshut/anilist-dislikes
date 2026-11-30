@@ -1,0 +1,14 @@
+{
+  "name": "anilist-dislikes-auth",
+  "version": "1.0.0",
+  "author": "aldislikes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

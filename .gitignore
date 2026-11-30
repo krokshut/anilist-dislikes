@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment & secret files
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Platform state
+.wrangler/
+.vercel/
+
+# Build & test artifacts
+dist/
+coverage/
+*.log
+npm-debug.log*
+.tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
