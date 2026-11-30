@@ -13,7 +13,7 @@ Userscript and backend for showing and toggling dislikes on AniList activities, 
 
 1. Install a userscript manager (ScriptCat, Tampermonkey, or Violentmonkey).
 2. Install the script:
-   - GreasyFork: `[Link placeholder]`
+   - GreasyFork: [AniList Dislikes on GreasyFork](https://greasyfork.org/en/scripts/608197-anilist-dislikes)
    - Direct install from GitHub: [userscript/anilist-dislikes.user.js](https://raw.githubusercontent.com/krokshut/anilist-dislikes/main/userscript/anilist-dislikes.user.js)
 
 ## Privacy
