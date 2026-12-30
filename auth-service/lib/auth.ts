@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
-export const ALLOWED_ORIGIN = 'https://anilist.co';
+export const ALLOWED_ORIGINS = ['https://anilist.co', 'https://anifeed.luckyc.dev'];
 export const OAUTH_STATE_COOKIE = 'anilist_oauth_state';
 export const OAUTH_STATE_TTL_SECONDS = 300;
 export const JWT_TTL_SECONDS = 365 * 24 * 60 * 60; // 365 days
@@ -161,7 +161,7 @@ export function renderCallbackHtml(token: string): string {
     type: 'ANILIST_DISLIKES_AUTH',
     token,
   }).replace(/</g, '\\u003c');
-  const safeTargetOrigin = JSON.stringify(ALLOWED_ORIGIN).replace(/</g, '\\u003c');
+  const safeTargetOrigins = JSON.stringify(ALLOWED_ORIGINS).replace(/</g, '\\u003c');
 
   return `<!doctype html>
 <html lang="en">
@@ -175,7 +175,10 @@ export function renderCallbackHtml(token: string): string {
     (function () {
       var message = ${safePayload};
       if (window.opener && !window.opener.closed) {
-        window.opener.postMessage(message, ${safeTargetOrigin});
+        // The browser only delivers this to the site that opened the popup
+        ${safeTargetOrigins}.forEach(function (origin) {
+          window.opener.postMessage(message, origin);
+        });
       }
       window.close();
     })();

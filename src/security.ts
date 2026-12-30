@@ -1,4 +1,4 @@
-export const ALLOWED_ORIGIN = 'https://anilist.co';
+export const ALLOWED_ORIGINS = ['https://anilist.co', 'https://anifeed.luckyc.dev'];
 export const MAX_BATCH_ITEMS = 50;
 export const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 export const MAX_PREVIEW_USERS = 10;
@@ -24,7 +24,7 @@ const BASE_SECURITY_HEADERS: Record<string, string> = {
 };
 
 const CORS_HEADERS: Record<string, string> = {
-  'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+  'Access-Control-Allow-Origin': 'https://anilist.co',
   'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Authorization, Content-Type',
   'Access-Control-Max-Age': '86400',
